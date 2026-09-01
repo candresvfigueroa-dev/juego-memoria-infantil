@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego de Memoria</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="burbujas" aria-hidden="true">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- PANTALLA DE INICIO -->
+  <div id="p-inicio" class="pantalla">
+    <div class="inicio-card">
+      <div class="inicio-emoji">🧠</div>
+      <h1>Encuentra las Parejas</h1>
+      <p class="inicio-sub">Voltea las tarjetas y une los animalitos iguales</p>
+
+      <div class="cfg-bloque">
+        <span class="cfg-label">Nivel de dificultad</span>
+        <div class="niveles-inicio">
+          <button class="btn-ni activo" data-nivel="1">😊 Fácil<span>8 parejas</span></button>
+          <button class="btn-ni" data-nivel="2">🤔 Medio<span>12 parejas</span></button>
+          <button class="btn-ni" data-nivel="3">😤 Difícil<span>16 parejas</span></button>
+        </div>
+      </div>
+
+      <div class="cfg-bloque">
+        <label class="cfg-label" for="sel-tiempo">⏱ Tiempo límite</label>
+        <select id="sel-tiempo" class="sel-tiempo">
+          <option value="0">Sin límite de tiempo</option>
+          <option value="60">1 minuto</option>
+          <option value="90">1 min 30 s</option>
+          <option value="120">2 minutos</option>
+          <option value="180">3 minutos</option>
+          <option value="300">5 minutos</option>
+        </select>
+      </div>
+
+      <div class="cfg-bloque cfg-fila">
+        <span class="cfg-label">🔊 Sonidos</span>
+        <label class="toggle">
+          <input type="checkbox" id="chk-sonido" checked />
+          <span class="tog-track"></span>
+        </label>
+      </div>
+
+      <button class="btn-jugar" id="btn-jugar">¡Jugar ahora! 🎮</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE JUEGO -->
+  <div id="p-juego" class="pantalla oculto">
+    <main class="contenedor">
+
+      <header class="header-juego">
+        <button class="btn-volver" id="btn-volver">← Inicio</button>
+        <h1>🧠 Parejas</h1>
+        <button class="btn-mute" id="btn-mute">🔊</button>
+      </header>
+
+      <section class="niveles-juego">
+        <button class="btn-nj activo" data-nivel="1">😊 Fácil</button>
+        <button class="btn-nj" data-nivel="2">🤔 Medio</button>
+        <button class="btn-nj" data-nivel="3">😤 Difícil</button>
+      </section>
+
+      <section class="marcador">
+        <div class="stat"><span class="stat-v" id="intentos">0</span><span class="stat-l">Intentos</span></div>
+        <div class="stat"><span class="stat-v" id="parejas">0</span><span class="stat-l">Parejas</span></div>
+        <div class="stat"><span class="stat-v" id="t-display">—</span><span class="stat-l" id="t-label">Tiempo</span></div>
+      </section>
+
+      <div class="barra-wrap oculto" id="barra-wrap">
+        <div class="barra" id="barra"></div>
+      </div>
+
+      <section class="tablero" id="tablero"></section>
+
+      <div class="victoria oculto" id="victoria">
+        <span class="v-emoji" id="v-emoji">🎉</span>
+        <h2 id="v-titulo">¡Lo lograste!</h2>
+        <p id="v-msg"></p>
+        <button class="btn-accion" id="btn-reiniciar">🔄 Jugar otra vez</button>
+        <button class="btn-accion btn-sec" id="btn-ir-inicio">⚙️ Cambiar opciones</button>
+      </div>
+
+      <button class="btn-accion" id="btn-nueva">🔄 Nueva partida</button>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
